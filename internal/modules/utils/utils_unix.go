@@ -17,7 +17,7 @@ type Result struct {
 
 // 执行shell命令，可设置执行超时时间
 func ExecShell(ctx context.Context, command string) (string, error) {
-	cmd := exec.Command("/bin/bash", "-c", command)
+	cmd := exec.Command("/bin/bash", "-e", "-c", command)
 	cmd.SysProcAttr = &syscall.SysProcAttr{
 		Setpgid: true,
 	}
